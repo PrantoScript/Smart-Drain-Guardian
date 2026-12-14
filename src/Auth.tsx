@@ -1,12 +1,14 @@
+
 import { useState } from "react";
 
 type UserRole = "citizen" | "admin";
 
 type AuthProps = {
   onLogin: (role: UserRole) => void;
+  onBack: () => void;
 };
 
-export default function Auth({ onLogin }: AuthProps) {
+export default function Auth({ onLogin, onBack }: AuthProps) {
   const [mode, setMode] = useState<"citizen" | "admin">("citizen");
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
@@ -27,8 +29,10 @@ export default function Auth({ onLogin }: AuthProps) {
     }
 
     if (mode === "admin") {
-      // Temporary demo credentials only.
-      if (email === "admin@drainguardian.com" && password === "admin123") {
+      if (
+        email === "admin@drainguardian.com" &&
+        password === "admin123"
+      ) {
         onLogin("admin");
       } else {
         setError("Invalid demo admin credentials.");
@@ -36,7 +40,6 @@ export default function Auth({ onLogin }: AuthProps) {
       return;
     }
 
-    // Citizen authentication is currently a frontend demo.
     onLogin("citizen");
   }
 
@@ -46,11 +49,15 @@ export default function Auth({ onLogin }: AuthProps) {
         <div className="brand">🌊 SMART DRAIN GUARDIAN</div>
 
         <div className="visual-content">
-          <span className="eyebrow">SMART CITY • SMART FUTURE</span>
+          <span className="eyebrow">
+            SMART CITY • SMART FUTURE
+          </span>
+
           <h1>Protecting Our Cities, One Drain at a Time.</h1>
+
           <p>
-            Intelligent drainage monitoring and AI-assisted risk awareness for a
-            cleaner, safer urban future.
+            Intelligent drainage monitoring and AI-assisted risk
+            awareness for a cleaner, safer urban future.
           </p>
 
           <div className="visual-tags">
@@ -60,14 +67,28 @@ export default function Auth({ onLogin }: AuthProps) {
           </div>
         </div>
 
-        <p className="visual-footer">© 2026 Smart Drain Guardian</p>
+        <p className="visual-footer">
+          © 2026 Smart Drain Guardian
+        </p>
       </div>
 
       <div className="auth-form-side">
         <div className="auth-card">
-          <div className="mobile-brand">🌊 Smart Drain Guardian</div>
+          <button
+            type="button"
+            className="auth-back-button"
+            onClick={onBack}
+          >
+            ← Back to Home
+          </button>
 
-          <span className="eyebrow">WELCOME TO SMART DRAIN GUARDIAN</span>
+          <div className="mobile-brand">
+            🌊 Smart Drain Guardian
+          </div>
+
+          <span className="eyebrow">
+            WELCOME TO SMART DRAIN GUARDIAN
+          </span>
 
           <h2>
             {mode === "admin"
@@ -114,8 +135,11 @@ export default function Auth({ onLogin }: AuthProps) {
           {mode === "citizen" && (
             <div className="auth-switch">
               <span>
-                {isLogin ? "Login to your account" : "Create a new account"}
+                {isLogin
+                  ? "Login to your account"
+                  : "Create a new account"}
               </span>
+
               <button
                 type="button"
                 onClick={() => {
@@ -183,7 +207,9 @@ export default function Auth({ onLogin }: AuthProps) {
               </label>
             )}
 
-            {error && <p className="auth-error">{error}</p>}
+            {error && (
+              <p className="auth-error">{error}</p>
+            )}
 
             <button className="submit-auth" type="submit">
               {mode === "admin"
@@ -195,7 +221,9 @@ export default function Auth({ onLogin }: AuthProps) {
           </form>
 
           {mode === "admin" && (
-            <p className="auth-security">🔒 Restricted administrator access</p>
+            <p className="auth-security">
+              🔒 Restricted administrator access
+            </p>
           )}
 
           {mode === "citizen" && (
